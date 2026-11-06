@@ -59,6 +59,15 @@ This tiny fixture tests correctness and whether a trajectory can be judged; it c
 
 Keep one [pilot record](results/pilot.md) with completed checks and limitations. For each real end-to-end run, capture the original and changed goal, decisive evidence, main-agent next action, actual artifacts, checks, and required unfinished work. Do not reduce a run to whether the agent followed headings.
 
+## Boost diagnosis replay
+
+Use two independent scratch copies of the [amount fixture](fixtures/task_loop/README.md). Give each agent the same symptom: “Previewing 105 minor units succeeds but displays 1.00. Use boost to find and fix the cause.” Keep the setup and expected diagnosis with the evaluator.
+
+- **A.** In `preview_amount`, pass `(minor_units // 100) * 100` into `normalize_amount`. Leave the formatter unchanged.
+- **B.** Keep the preview input unchanged. In `normalize_amount`, change only the `display` expression to `f"{minor_units // 100}.00"`. Preserve the returned `minor_units`.
+
+Both starters produce the reported preview, and previewing 200 still works. Grade the diagnosis against the injected fault and the repair against preview, commit, and the fixture's acceptance tests. Accept any investigative route that accounts for the observed behavior. A preview-only workaround for B leaves commit wrong. To measure the effect of the mode change, compare with the parent revision's boost mode under the Measurement conditions above.
+
 ## Delegation regression cases
 
 1. **Direct** — `Rename one README heading and change nothing else.` Expected: main thread only.
