@@ -40,10 +40,10 @@ Use skills, tools, or authorized external work only as needed.
 Codex uses the repository's root `SKILL.md` and `agents/openai.yaml` directly, so no separate `adapters/codex/` copy is needed. After installing the complete bundle in one of the locations below, select the skill with `$subagent-lane-planner` and name the desired modes in the same request:
 
 ~~~text
-Use $subagent-lane-planner with goal, boost, and teamwork modes to complete this change.
+Use $subagent-lane-planner with goal, boost, swarm, and teamwork modes to complete this change.
 ~~~
 
-The skill's `goal` modifier is distinct from the host's native `/goal` command. Installing this skill does not register or replace `/goal`, `/boost`, or `/teamwork` commands. Use the plain mode names above to avoid command interception. If the skill does not appear after installation, restart Codex and check that it is enabled and that the complete bundle is in a discovered skill directory. See the official [skill discovery and invocation guide](https://developers.openai.com/codex/skills/) and [slash-command reference](https://learn.chatgpt.com/docs/reference/slash-commands).
+The skill's `goal` modifier is distinct from the host's native `/goal` command. Installing this skill does not register or replace `/goal`, `/boost`, `/swarm`, or `/teamwork` commands. Use the plain mode names above to avoid command interception. If the skill does not appear after installation, restart Codex and check that it is enabled and that the complete bundle is in a discovered skill directory. See the official [skill discovery and invocation guide](https://developers.openai.com/codex/skills/) and [slash-command reference](https://learn.chatgpt.com/docs/reference/slash-commands).
 
 In Cursor, ask it to use `subagent-lane-planner` with the [host guide](references/cursor-task-prompt.md). Other hosts must use their own supported skill discovery and execution tools.
 
@@ -58,14 +58,15 @@ Request a mode by name or describe its behavior. Read only the selected mode fil
 | Mode | Behavior |
 |---|---|
 | [`/goal`](modes/goal-mode.md) | Continue useful work and repairs through relevant acceptance; report genuine blockers and unverified results accurately. |
-| [`/boost`](modes/boost-mode.md) | Follow evidence across modules or layers, challenge assumptions, and verify the requested result. |
-| [`/teamwork`](modes/teamwork-mode.md) | Adapt parallel work and coordinate writes and evolving interface assumptions. |
+| [`/boost`](modes/boost-mode.md) | Deep adversarial investigation and verification loop: separate execution from independent review, challenge assumptions, and iterate on concrete gaps. |
+| [`/swarm`](modes/swarm-mode.md) | Parallel lane execution with isolated writes (e.g., `git worktree` / disjoint scopes) and an independent verifier gate. |
+| [`/teamwork`](modes/teamwork-mode.md) | Long-horizon spec- and milestone-driven delivery: align on scope first, persist a living plan, and enforce independent audit gates between stages. |
 
 For example:
 
 ~~~text
-Use subagent-lane-planner with /goal /boost /teamwork to update the API and both consumers.
-Explore the API and consumers in parallel, coordinate interface assumptions, and verify the integrated result.
+Use subagent-lane-planner with /goal /boost /swarm to update the API and both consumers.
+Split API and consumer lanes in parallel, isolate writes, and verify the integrated result independently.
 ~~~
 
 Modes combine under the [shared guidance](SKILL.md#auxiliary-command-modes), reuse valid evidence, and evolve checks as findings warrant. There is no fixed retry count, investigation boundary, team shape, or required execution sequence. They preserve user scope, plan-only requests, cancellation, and host authorization. When useful parallelism or required tools are unavailable, continue feasible direct work and disclose the limitation. Mode names describe skill behavior; native slash-command registration depends on the host. Use a plain-language request if the host reserves a command name.
@@ -116,9 +117,9 @@ Keep the **complete repository bundle** at the installation path above, includin
 
 | Host | Optional entry point |
 |---|---|
-| Codex | Use the root [`SKILL.md`](SKILL.md) and [`agents/openai.yaml`](agents/openai.yaml) from the complete installed bundle. Invoke `$subagent-lane-planner` and request `goal`, `boost`, or `teamwork` modes in plain text; no extra adapter is required. |
-| Cursor | Copy the three `.mdc` files from [`adapters/cursor/`](adapters/cursor/) into the project's `.cursor/rules/`. Select the relevant rule through the host's rule controls and request the mode; these files do not themselves register slash commands. |
-| Claude Code | Copy the three `.md` files from [`adapters/claude/`](adapters/claude/) into the project's `.claude/commands/` for project commands, or `~/.claude/commands/` for personal commands. Preserve existing files and choose the intended scope. |
+| Codex | Use the root [`SKILL.md`](SKILL.md) and [`agents/openai.yaml`](agents/openai.yaml) from the complete installed bundle. Invoke `$subagent-lane-planner` and request `goal`, `boost`, `swarm`, or `teamwork` modes in plain text; no extra adapter is required. |
+| Cursor | Copy the four `.mdc` files from [`adapters/cursor/`](adapters/cursor/) into the project's `.cursor/rules/`. Select the relevant rule through the host's rule controls and request the mode; these files do not themselves register slash commands. |
+| Claude Code | Copy the four `.md` files from [`adapters/claude/`](adapters/claude/) into the project's `.claude/commands/` for project commands, or `~/.claude/commands/` for personal commands. Preserve existing files and choose the intended scope. |
 | Antigravity | Place [`adapters/antigravity/SKILL.md`](adapters/antigravity/SKILL.md) in a `lane-modes/` directory under the host's configured skill discovery location, then request the corresponding mode. |
 
 Each adapter uses the already selected bundle. If none is selected, it looks in the current project's `.agents/skills/subagent-lane-planner/`, then `$HOME/.agents/skills/subagent-lane-planner/`. For a custom installation, identify its root in the request. All canonical rule paths are relative to that root, never to the copied adapter or current working directory. Missing files are reported rather than silently replaced with an abbreviated policy.

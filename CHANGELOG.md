@@ -4,6 +4,13 @@ All notable changes to the `subagent-lane-planner` skill will be documented in t
 
 ## [Unreleased]
 
+### Mode realignment and `/swarm` addition
+
+- Reworked `/boost` (`modes/boost-mode.md`) into an adversarial deep-dive and independent verification loop that separates execution from review and iterates on concrete defects.
+- Realigned `/teamwork` (`modes/teamwork-mode.md`) toward long-horizon, spec- and milestone-driven delivery with upfront scope alignment, living task plans, and independent milestone audit gates.
+- Added `/swarm` (`modes/swarm-mode.md`) for parallel lane execution with lane-splittability gating, coordinator/worker separation, isolated writes (`git worktree` or disjoint ownership), and an independent verifier gate.
+- Synced `SKILL.md`, bilingual READMEs, and Antigravity / Claude Code / Cursor adapters with the four-mode set (`goal`, `boost`, `swarm`, `teamwork`).
+
 ### Adaptive execution with fewer workflow constraints
 
 - Reduced the core loop and mode instructions to outcome, evidence, and practical coordination guidance; left investigation breadth, execution order, team composition, delegation depth, and retry strategy to the model's judgment under existing user and host instructions.

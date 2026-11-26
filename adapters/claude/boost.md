@@ -1,5 +1,5 @@
 ---
-description: Focused investigation and review of relevant failure cases. Use when the user requests /boost mode.
+description: Adversarial deep-dive investigation and independent verification loop. Use when the user requests /boost mode.
 ---
 
 # /boost

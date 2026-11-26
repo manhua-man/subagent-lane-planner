@@ -1,5 +1,5 @@
 ---
-description: Adaptive parallel execution and coordinated writes. Use when the user requests /teamwork mode.
+description: Long-horizon milestone and spec-driven delivery with audit gates. Use when the user requests /teamwork mode.
 ---
 
 # /teamwork

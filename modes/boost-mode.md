@@ -1,10 +1,10 @@
-# Mode: /boost (Deeper Investigation and Review)
+# Mode: /boost (Adversarial Deep-Dive and Verification)
 
-Use for `/boost`, deeper investigation, or stronger verification. Apply the [main task loop](../SKILL.md#auxiliary-command-modes).
+Use for `/boost`, stubborn bugs, tricky logic/architecture problems, or high-stakes verification. Apply the [main task loop](../SKILL.md#auxiliary-command-modes).
 
-- Follow evidence wherever needed: across modules, layers, dependencies, or competing hypotheses. Use reproduction, diagnostic edits, experiments, and implementation in the order that best resolves uncertainty.
-- Challenge important assumptions and review plausible failure cases. Select the depth and methods that fit the problem rather than completing a universal checklist.
-- Proactively search the web and make full use of relevant resources.
-- Seek out options beyond your initial ideas and let worthwhile discoveries inform your judgment.
-- Use findings to improve the requested result and verify material corrections. Investigation breadth is a reasoning choice; additional unrelated changes remain a separate scope decision.
-- Deliver the fidelity the user requested. For analysis, review conclusions and counterexamples; for implementation, verify behavior with useful checks. Report material uncertainty that remains.
+- Follow evidence across modules, layers, dependencies, and competing hypotheses. Use reproduction, minimal diagnostics, and experiments in the order that collapses uncertainty fastest.
+- Separate execution from verification whenever host capabilities allow: inspect diffs, edge cases, and requirement coverage in a fresh reviewer/verifier context (or a distinct pass over raw artifacts) instead of trusting the author's own summary.
+- Challenge key assumptions and construct plausible counterexamples or failure modes. Match depth to the actual risk rather than running a rigid checklist.
+- Iterate on every concrete gap: when verification uncovers a bug, missed requirement, flaky behavior, or untested assumption, send the specific defect back for targeted repair and re-verify until the result holds without caveats.
+- Proactively consult docs, source truth, or web references when external facts matter; keep code changes strictly within the requested scope.
+- Deliver the fidelity requested and explicitly report any remaining uncertainty or unverified edge cases.

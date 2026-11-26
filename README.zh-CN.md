@@ -40,10 +40,10 @@
 Codex 直接使用仓库根目录的 `SKILL.md` 和 `agents/openai.yaml`，因此不需要额外复制一份 `adapters/codex/`。将完整目录安装到下文列出的位置后，通过 `$subagent-lane-planner` 选择技能，并在同一请求中指定模式：
 
 ~~~text
-使用 $subagent-lane-planner，启用 goal、boost、teamwork 模式，完成这项修改。
+使用 $subagent-lane-planner，启用 goal、boost、swarm、teamwork 模式，完成这项修改。
 ~~~
 
-本 Skill 的 `goal` 修饰模式与宿主原生 `/goal` 命令是两种机制。安装本 Skill 不会注册或替换 `/goal`、`/boost`、`/teamwork` 命令；使用上面的普通模式名称，可以避免被命令入口拦截。安装后若未显示，请重启 Codex，并检查技能是否启用、完整目录是否位于可发现的技能路径中。参见官方[技能发现与调用说明](https://developers.openai.com/codex/skills/)和[斜杠命令参考](https://learn.chatgpt.com/docs/reference/slash-commands)。
+本 Skill 的 `goal` 修饰模式与宿主原生 `/goal` 命令是两种机制。安装本 Skill 不会注册或替换 `/goal`、`/boost`、`/swarm`、`/teamwork` 命令；使用上面的普通模式名称，可以避免被命令入口拦截。安装后若未显示，请重启 Codex，并检查技能是否启用、完整目录是否位于可发现的技能路径中。参见官方[技能发现与调用说明](https://developers.openai.com/codex/skills/)和[斜杠命令参考](https://learn.chatgpt.com/docs/reference/slash-commands)。
 
 在 Cursor 中，请求使用 `subagent-lane-planner`，并遵循 [宿主说明](references/cursor-task-prompt.md)。其他宿主使用自身支持的 Skill 发现和执行工具。
 
@@ -58,14 +58,15 @@ Codex 直接使用仓库根目录的 `SKILL.md` 和 `agents/openai.yaml`，因�
 | 模式 | 行为 |
 |---|---|
 | [`/goal`](modes/goal-mode.md) | 持续推进有用行动和修复，完成相关验收；如实报告阻塞和未验证项。 |
-| [`/boost`](modes/boost-mode.md) | 随证据跨模块、跨层调查，检验关键假设并验证所需结果。 |
-| [`/teamwork`](modes/teamwork-mode.md) | 自行调整并行分工，协调写入与演进中的接口假设。 |
+| [`/boost`](modes/boost-mode.md) | 深度对抗式调查与校验闭环：将执行与独立审查分离，挑战关键假设并针对具体缺陷迭代修复。 |
+| [`/swarm`](modes/swarm-mode.md) | 并行车道执行：拆分互不冲突的车道、物理隔离写入（如 `git worktree` / 互斥写范围），并由独立验证者验收。 |
+| [`/teamwork`](modes/teamwork-mode.md) | 长周期项目与里程碑托管：先对齐规格与范围，维护可修订任务计划，并在各阶段设置独立审计门禁。 |
 
 例如：
 
 ~~~text
-使用 subagent-lane-planner 的 /goal /boost /teamwork 更新 API 和两个消费者。
-并行调查 API 与消费者，协调接口假设，验证整合后的结果。
+使用 subagent-lane-planner 的 /goal /boost /swarm 更新 API 和两个消费者。
+将 API 与消费者拆成并行车道，隔离写入，并独立验证整合后的结果。
 ~~~
 
 多个模式遵循[共同指引](SKILL.md#auxiliary-command-modes)，复用有效证据，并根据新发现调整检查。技能不规定固定重试次数、调查边界、团队结构或执行顺序。用户范围、只交付计划的要求、取消指令和宿主授权继续有效。缺少合适并行任务或必要工具时，继续可行的直接工作并说明限制。模式名称描述 Skill 行为，是否注册原生斜杠命令由宿主决定；若名称被宿主占用，可以直接用自然语言请求对应行为。
@@ -116,9 +117,9 @@ git clone --depth 1 \
 
 | 宿主 | 可选入口 |
 |---|---|
-| Codex | 直接使用完整安装目录中的根入口 [`SKILL.md`](SKILL.md) 与 [`agents/openai.yaml`](agents/openai.yaml)。通过 `$subagent-lane-planner` 调用，在普通文本中请求 `goal`、`boost`、`teamwork` 模式，无需额外适配文件。 |
-| Cursor | 将 [`adapters/cursor/`](adapters/cursor/) 下三个 `.mdc` 文件复制到项目的 `.cursor/rules/`，通过宿主的规则控件选择对应规则并请求模式；这些文件本身不注册斜杠命令。 |
-| Claude Code | 将 [`adapters/claude/`](adapters/claude/) 下三个 `.md` 文件复制到项目的 `.claude/commands/`，或个人的 `~/.claude/commands/`。保留已有文件，按所需作用范围选择位置。 |
+| Codex | 直接使用完整安装目录中的根入口 [`SKILL.md`](SKILL.md) 与 [`agents/openai.yaml`](agents/openai.yaml)。通过 `$subagent-lane-planner` 调用，在普通文本中请求 `goal`、`boost`、`swarm`、`teamwork` 模式，无需额外适配文件。 |
+| Cursor | 将 [`adapters/cursor/`](adapters/cursor/) 下四个 `.mdc` 文件复制到项目的 `.cursor/rules/`，通过宿主的规则控件选择对应规则并请求模式；这些文件本身不注册斜杠命令。 |
+| Claude Code | 将 [`adapters/claude/`](adapters/claude/) 下四个 `.md` 文件复制到项目的 `.claude/commands/`，或个人的 `~/.claude/commands/`。保留已有文件，按所需作用范围选择位置。 |
 | Antigravity | 将 [`adapters/antigravity/SKILL.md`](adapters/antigravity/SKILL.md) 放入宿主所配置的技能发现位置下的 `lane-modes/` 目录，然后请求对应模式。 |
 
 适配文件沿用已选中的完整安装目录；未指定时，先查找当前项目的 `.agents/skills/subagent-lane-planner/`，再查找 `$HOME/.agents/skills/subagent-lane-planner/`。使用自定义位置时，在请求中指出安装根目录。所有正文路径都相对于该根目录解析，不相对于复制后的适配文件或当前工作目录。缺少文件时如实报告，不悄悄用缩略规则代替。

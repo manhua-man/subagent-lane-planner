@@ -1,6 +1,6 @@
 ---
 name: lane-modes
-description: Load the goal, boost, or teamwork modifiers of subagent-lane-planner when the user requests those modes.
+description: Load the goal, boost, swarm, or teamwork modifiers of subagent-lane-planner when the user requests those modes.
 ---
 
 # Auxiliary Mode Adapter
@@ -13,6 +13,7 @@ Read `SKILL.md` and only the requested mode files:
 
 - `/goal`: `modes/goal-mode.md`.
 - `/boost`: `modes/boost-mode.md`.
+- `/swarm`: `modes/swarm-mode.md`.
 - `/teamwork`: `modes/teamwork-mode.md`.
 
 Apply the canonical shared and mode-specific rules. This adapter only locates them; it adds no separate execution policy.
