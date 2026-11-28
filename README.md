@@ -43,6 +43,12 @@ Codex uses the repository's root `SKILL.md` and `agents/openai.yaml` directly, s
 Use $subagent-lane-planner with goal, boost, swarm, and teamwork modes to complete this change.
 ~~~
 
+For ongoing project coordination:
+
+~~~text
+Use $subagent-lane-planner manager -mode to coordinate this project.
+~~~
+
 The skill's `goal` modifier is distinct from the host's native `/goal` command. Installing this skill does not register or replace `/goal`, `/boost`, `/swarm`, or `/teamwork` commands. Use the plain mode names above to avoid command interception. If the skill does not appear after installation, restart Codex and check that it is enabled and that the complete bundle is in a discovered skill directory. See the official [skill discovery and invocation guide](https://developers.openai.com/codex/skills/) and [slash-command reference](https://learn.chatgpt.com/docs/reference/slash-commands).
 
 In Cursor, ask it to use `subagent-lane-planner` with the [host guide](references/cursor-task-prompt.md). Other hosts must use their own supported skill discovery and execution tools.
@@ -61,7 +67,7 @@ Request a mode by name or describe its behavior. Read only the selected mode fil
 | [`/boost`](modes/boost-mode.md) | Deep adversarial investigation and verification loop: separate execution from independent review, challenge assumptions, and iterate on concrete gaps. |
 | [`/swarm`](modes/swarm-mode.md) | Parallel lane execution with isolated writes (e.g., `git worktree` / disjoint scopes) and an independent verifier gate. |
 | [`/teamwork`](modes/teamwork-mode.md) | Long-horizon spec- and milestone-driven delivery: align on scope first, persist a living plan, and enforce independent audit gates between stages. |
-| [`/manager`](modes/manager-mode.md) | Use the main conversation as ProjectManager to coordinate established roles, reuse conversations, and verify delivery. |
+| [`manager -mode`](modes/manager-mode.md) | Use the main conversation as ProjectManager to coordinate established roles, reuse conversations, and verify delivery. |
 
 For example:
 

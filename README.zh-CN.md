@@ -43,6 +43,12 @@ Codex 直接使用仓库根目录的 `SKILL.md` 和 `agents/openai.yaml`，因�
 使用 $subagent-lane-planner，启用 goal、boost、swarm、teamwork 模式，完成这项修改。
 ~~~
 
+需要持续协调项目时，可以这样写：
+
+~~~text
+用 $subagent-lane-planner manager -mode 推进这个项目。
+~~~
+
 本 Skill 的 `goal` 修饰模式与宿主原生 `/goal` 命令是两种机制。安装本 Skill 不会注册或替换 `/goal`、`/boost`、`/swarm`、`/teamwork` 命令；使用上面的普通模式名称，可以避免被命令入口拦截。安装后若未显示，请重启 Codex，并检查技能是否启用、完整目录是否位于可发现的技能路径中。参见官方[技能发现与调用说明](https://developers.openai.com/codex/skills/)和[斜杠命令参考](https://learn.chatgpt.com/docs/reference/slash-commands)。
 
 在 Cursor 中，请求使用 `subagent-lane-planner`，并遵循 [宿主说明](references/cursor-task-prompt.md)。其他宿主使用自身支持的 Skill 发现和执行工具。
@@ -61,7 +67,7 @@ Codex 直接使用仓库根目录的 `SKILL.md` 和 `agents/openai.yaml`，因�
 | [`/boost`](modes/boost-mode.md) | 深度对抗式调查与校验闭环：将执行与独立审查分离，挑战关键假设并针对具体缺陷迭代修复。 |
 | [`/swarm`](modes/swarm-mode.md) | 并行车道执行：拆分互不冲突的车道、物理隔离写入（如 `git worktree` / 互斥写范围），并由独立验证者验收。 |
 | [`/teamwork`](modes/teamwork-mode.md) | 长周期项目与里程碑托管：先对齐规格与范围，维护可修订任务计划，并在各阶段设置独立审计门禁。 |
-| [`/manager`](modes/manager-mode.md) | 由主会话担任 ProjectManager，按长期职责派工，复用现有会话并验收交付。 |
+| [`manager -mode`](modes/manager-mode.md) | 由主会话担任 ProjectManager，按长期职责派工，复用现有会话并验收交付。 |
 
 例如：
 
