@@ -34,8 +34,8 @@ Read the requested modifiers and combine them as useful:
 - `/boost`: [Adversarial deep-dive and verification](modes/boost-mode.md).
 - `/swarm`: [Parallel lane execution with independent verification](modes/swarm-mode.md).
 - `/teamwork`: [Long-horizon milestone and spec-driven delivery](modes/teamwork-mode.md).
-- `manager -mode`: [Persistent project roles coordinated by a ProjectManager](modes/manager-mode.md).
+- `/manager`: [Persistent project roles coordinated by a ProjectManager](modes/manager-mode.md).
 
 These modes emphasize persistence, depth, parallel lanes, milestone-gated delivery, or continuing project ownership without prescribing a fixed sequence, retry count, investigation boundary, or team structure. Share and evolve acceptance evidence across modes.
 
-In Codex, select `$subagent-lane-planner` and request `goal`, `boost`, `swarm`, or `teamwork` in plain text. When the request includes `manager -mode`, load the linked manager mode. These phrases select skill behavior without registering host commands. The skill's `goal` modifier is separate from a host-native persistent goal. Use the host's available execution and continuation mechanisms.
+In Codex, select `$subagent-lane-planner` and request `goal`, `boost`, `swarm`, `teamwork`, or `manager` in plain text. These phrases select skill behavior without registering host commands. The skill's `goal` modifier is separate from a host-native persistent goal. Use the host's available execution and continuation mechanisms.

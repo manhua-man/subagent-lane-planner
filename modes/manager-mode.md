@@ -1,4 +1,4 @@
-# manager -mode (ProjectManager)
+# Mode: /manager (ProjectManager)
 
 Use the [main task loop](../SKILL.md) with the main conversation as ProjectManager. The manager receives requests, assigns work, coordinates dependencies and shared tools, and verifies the result. Role owners decide implementation within their scope. Keep small, clear tasks with the current executor when a handoff adds little value.
 
