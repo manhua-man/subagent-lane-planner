@@ -61,6 +61,7 @@ Codex 直接使用仓库根目录的 `SKILL.md` 和 `agents/openai.yaml`，因�
 | [`/boost`](modes/boost-mode.md) | 深度对抗式调查与校验闭环：将执行与独立审查分离，挑战关键假设并针对具体缺陷迭代修复。 |
 | [`/swarm`](modes/swarm-mode.md) | 并行车道执行：拆分互不冲突的车道、物理隔离写入（如 `git worktree` / 互斥写范围），并由独立验证者验收。 |
 | [`/teamwork`](modes/teamwork-mode.md) | 长周期项目与里程碑托管：先对齐规格与范围，维护可修订任务计划，并在各阶段设置独立审计门禁。 |
+| [`project-team`](modes/project-team-mode.md) | 由主会话担任 ProjectManager，按长期职责派工，复用现有会话并验收交付。 |
 
 例如：
 
@@ -117,7 +118,7 @@ git clone --depth 1 \
 
 | 宿主 | 可选入口 |
 |---|---|
-| Codex | 直接使用完整安装目录中的根入口 [`SKILL.md`](SKILL.md) 与 [`agents/openai.yaml`](agents/openai.yaml)。通过 `$subagent-lane-planner` 调用，在普通文本中请求 `goal`、`boost`、`swarm`、`teamwork` 模式，无需额外适配文件。 |
+| Codex | 直接使用完整安装目录中的根入口 [`SKILL.md`](SKILL.md) 与 [`agents/openai.yaml`](agents/openai.yaml)。通过 `$subagent-lane-planner` 调用，用普通文本指定模式名。 |
 | Cursor | 将 [`adapters/cursor/`](adapters/cursor/) 下四个 `.mdc` 文件复制到项目的 `.cursor/rules/`，通过宿主的规则控件选择对应规则并请求模式；这些文件本身不注册斜杠命令。 |
 | Claude Code | 将 [`adapters/claude/`](adapters/claude/) 下四个 `.md` 文件复制到项目的 `.claude/commands/`，或个人的 `~/.claude/commands/`。保留已有文件，按所需作用范围选择位置。 |
 | Antigravity | 将 [`adapters/antigravity/SKILL.md`](adapters/antigravity/SKILL.md) 放入宿主所配置的技能发现位置下的 `lane-modes/` 目录，然后请求对应模式。 |

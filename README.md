@@ -61,6 +61,7 @@ Request a mode by name or describe its behavior. Read only the selected mode fil
 | [`/boost`](modes/boost-mode.md) | Deep adversarial investigation and verification loop: separate execution from independent review, challenge assumptions, and iterate on concrete gaps. |
 | [`/swarm`](modes/swarm-mode.md) | Parallel lane execution with isolated writes (e.g., `git worktree` / disjoint scopes) and an independent verifier gate. |
 | [`/teamwork`](modes/teamwork-mode.md) | Long-horizon spec- and milestone-driven delivery: align on scope first, persist a living plan, and enforce independent audit gates between stages. |
+| [`project-team`](modes/project-team-mode.md) | Use the main conversation as ProjectManager to coordinate established roles, reuse conversations, and verify delivery. |
 
 For example:
 
@@ -117,7 +118,7 @@ Keep the **complete repository bundle** at the installation path above, includin
 
 | Host | Optional entry point |
 |---|---|
-| Codex | Use the root [`SKILL.md`](SKILL.md) and [`agents/openai.yaml`](agents/openai.yaml) from the complete installed bundle. Invoke `$subagent-lane-planner` and request `goal`, `boost`, `swarm`, or `teamwork` modes in plain text; no extra adapter is required. |
+| Codex | Use the root [`SKILL.md`](SKILL.md) and [`agents/openai.yaml`](agents/openai.yaml) from the complete installed bundle. Invoke `$subagent-lane-planner` and request a mode by name in plain text. |
 | Cursor | Copy the four `.mdc` files from [`adapters/cursor/`](adapters/cursor/) into the project's `.cursor/rules/`. Select the relevant rule through the host's rule controls and request the mode; these files do not themselves register slash commands. |
 | Claude Code | Copy the four `.md` files from [`adapters/claude/`](adapters/claude/) into the project's `.claude/commands/` for project commands, or `~/.claude/commands/` for personal commands. Preserve existing files and choose the intended scope. |
 | Antigravity | Place [`adapters/antigravity/SKILL.md`](adapters/antigravity/SKILL.md) in a `lane-modes/` directory under the host's configured skill discovery location, then request the corresponding mode. |
