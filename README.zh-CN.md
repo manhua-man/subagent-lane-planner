@@ -61,7 +61,7 @@ Codex 直接使用仓库根目录的 `SKILL.md` 和 `agents/openai.yaml`，因�
 | [`/boost`](modes/boost-mode.md) | 深度对抗式调查与校验闭环：将执行与独立审查分离，挑战关键假设并针对具体缺陷迭代修复。 |
 | [`/swarm`](modes/swarm-mode.md) | 并行车道执行：拆分互不冲突的车道、物理隔离写入（如 `git worktree` / 互斥写范围），并由独立验证者验收。 |
 | [`/teamwork`](modes/teamwork-mode.md) | 长周期项目与里程碑托管：先对齐规格与范围，维护可修订任务计划，并在各阶段设置独立审计门禁。 |
-| [`project-team`](modes/project-team-mode.md) | 由主会话担任 ProjectManager，按长期职责派工，复用现有会话并验收交付。 |
+| [`/manager`](modes/manager-mode.md) | 由主会话担任 ProjectManager，按长期职责派工，复用现有会话并验收交付。 |
 
 例如：
 

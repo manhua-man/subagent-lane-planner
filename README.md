@@ -61,7 +61,7 @@ Request a mode by name or describe its behavior. Read only the selected mode fil
 | [`/boost`](modes/boost-mode.md) | Deep adversarial investigation and verification loop: separate execution from independent review, challenge assumptions, and iterate on concrete gaps. |
 | [`/swarm`](modes/swarm-mode.md) | Parallel lane execution with isolated writes (e.g., `git worktree` / disjoint scopes) and an independent verifier gate. |
 | [`/teamwork`](modes/teamwork-mode.md) | Long-horizon spec- and milestone-driven delivery: align on scope first, persist a living plan, and enforce independent audit gates between stages. |
-| [`project-team`](modes/project-team-mode.md) | Use the main conversation as ProjectManager to coordinate established roles, reuse conversations, and verify delivery. |
+| [`/manager`](modes/manager-mode.md) | Use the main conversation as ProjectManager to coordinate established roles, reuse conversations, and verify delivery. |
 
 For example:
 
