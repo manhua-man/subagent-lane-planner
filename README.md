@@ -57,15 +57,6 @@ Use it for multi-step work that needs continued action and adaptation, not as a 
 
 Apply the current host's tool and authorization rules; the skill does not create permissions or impose a separate explicit-request gate across all hosts.
 
-To review past subagents for reusable Agent roles, ask directly:
-
-~~~text
-Use $subagent-lane-planner to review this project's subagent history for promotion candidates.
-Trace the assignments, deliveries, and main-thread acceptance. Report candidates and evidence.
-~~~
-
-[Promotion review](references/promotion-review.md) runs on request and can return zero candidates. Creating a persistent Agent is a separate decision.
-
 ## Optional modes
 
 Request a mode by name or describe its behavior. Read only the selected mode files; ordinary tasks still use the base workflow.
