@@ -3,7 +3,8 @@ name: subagent-lane-planner
 description: >-
   Drive multi-step engineering work from the main conversation, adapting actions
   as evidence, requirements, or external results change. Use when work needs
-  sustained execution and verification, not just a one-off answer or a subtask plan.
+  sustained execution and verification, or when the user requests a promotion
+  review of past subagent work.
 ---
 
 # Main-Agent Task Loop
@@ -25,6 +26,10 @@ Keep the main conversation responsible for the goal, useful action, and final re
 - Report the result, actual verification, and material unfinished work accurately. Adapt to user redirection or cancellation.
 
 Use the optional [living task plan](references/plan-artifact-template.md) when a saved record helps. In Cursor, consult the [host guide](references/cursor-task-prompt.md); for independent Codex desktop chats, consult the [chat execution guide](references/codex-chat-execution.md). Existing user instructions and host tool rules apply; this skill adds no approval gates or execution permissions.
+
+## On-demand Agent promotion review
+
+When the user asks to inventory past subagent work for reusable Agent roles, read the [promotion review guide](references/promotion-review.md). Review the requested history across assignments, deliveries, and main-thread acceptance, then report evidence-backed candidates, including zero when warranted. Keep ordinary completion reports focused on delivery. Creating a persistent Agent is a separate user decision.
 
 ## Auxiliary Command Modes
 
